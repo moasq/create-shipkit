@@ -49,9 +49,29 @@ if (existsSync(dir) && readdirSync(dir).length > 0) {
 /* ---------- download ---------- */
 
 console.log(`\n  ${c.bold("Creating " + target)}\n`);
-process.stdout.write(`  ${c.dim("downloading ShipKit…")}`);
 
-const url = `https://codeload.github.com/${REPO}/tar.gz/${BRANCH}`;
+/**
+ * Prefer the latest RELEASE over main: buyers get a tested snapshot, not whatever
+ * landed five minutes ago. `--ref <tag|branch>` overrides; main is the fallback when
+ * no release exists or the API is unreachable.
+ */
+const refFlagIndex = process.argv.indexOf("--ref");
+let ref = refFlagIndex > -1 ? process.argv[refFlagIndex + 1] : null;
+if (!ref) {
+  try {
+    const release = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, {
+      headers: { accept: "application/vnd.github+json" },
+    });
+    if (release.ok) ref = (await release.json()).tag_name;
+  } catch {
+    /* offline API is not fatal — fall back to main */
+  }
+}
+ref = ref ?? BRANCH;
+
+process.stdout.write(`  ${c.dim(`downloading ShipKit (${ref})…`)}`);
+
+const url = `https://codeload.github.com/${REPO}/tar.gz/${ref}`;
 const res = await fetch(url);
 if (!res.ok) {
   console.error(c.red(`\n  Download failed (${res.status}). Check your connection, or clone ${REPO} manually.\n`));
