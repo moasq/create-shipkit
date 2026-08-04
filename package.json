@@ -1,0 +1,27 @@
+{
+  "name": "create-shipkit",
+  "version": "0.1.0",
+  "description": "Scaffold a ShipKit project — an agent-ready Next.js + Convex foundation.",
+  "bin": {
+    "create-shipkit": "index.mjs"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "index.mjs"
+  ],
+  "keywords": [
+    "shipkit",
+    "nextjs",
+    "convex",
+    "starter",
+    "agents"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/moasq/create-shipkit.git"
+  }
+}
