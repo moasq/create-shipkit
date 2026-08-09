@@ -1,9 +1,9 @@
 {
-  "name": "create-shipkit",
+  "name": "create-agentic-ship",
   "version": "0.1.0",
-  "description": "Scaffold a ShipKit project — an agent-ready Next.js + Convex foundation.",
+  "description": "Install the tool-only Agentic Ship repository.",
   "bin": {
-    "create-shipkit": "index.mjs"
+    "create-agentic-ship": "index.mjs"
   },
   "type": "module",
   "engines": {
@@ -13,15 +13,15 @@
     "index.mjs"
   ],
   "keywords": [
-    "shipkit",
-    "nextjs",
-    "convex",
-    "starter",
+    "agentic-ship",
+    "codex",
+    "claude",
+    "skills",
     "agents"
   ],
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/moasq/create-shipkit.git"
+    "url": "git+https://github.com/moasq/create-agentic-ship.git"
   }
 }
