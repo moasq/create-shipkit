@@ -1,15 +1,25 @@
-# create-shipkit
+# create-agentic-ship
+
+Install the tool-only [Agentic Ship](https://github.com/moasq/agentic-ship)
+repository with either package runner:
 
 ```bash
-npx github:moasq/create-shipkit my-app
+npx github:moasq/create-agentic-ship agentic-ship
 ```
 
-Creates a folder, downloads [ShipKit](https://github.com/moasq/shipkit) into it, and
-installs everything.
+```bash
+pnpm dlx github:moasq/create-agentic-ship agentic-ship
+```
 
-Zero dependencies on purpose — `npx` installs this package before it runs, so anything
-in here is time you spend watching a terminal. It downloads a tarball and unpacks it
-with Node's own zlib. No `git`, no `curl`, no `tar`, no shell: works the same on macOS,
-Linux and Windows.
+Then verify the installation:
+
+```bash
+cd agentic-ship
+pnpm verify
+```
+
+`npx` and `pnpm dlx` only launch this zero-dependency installer. The downloaded
+repository itself uses `pnpm` for its commands. It contains Agentic Ship's instructions,
+skills, contracts, adapters, MCP catalog, and verification tools—no website.
 
 MIT.

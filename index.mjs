@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * create-shipkit — scaffolds a ShipKit project.
+ * create-agentic-ship — installs the tool-only Agentic Ship repository.
  *
- *   npx github:moasq/create-shipkit my-app
+ *   npx github:moasq/create-agentic-ship agentic-ship
  *
  * ZERO dependencies, on purpose: npx installs this package before running it, so every
  * dependency here is time the user spends staring at a terminal. Downloading and
@@ -10,12 +10,12 @@
  * (see ShipKit's platform-notes: no curl, no tar, no shell — Windows has none of them).
  */
 import { createGunzip } from "node:zlib";
-import { mkdirSync, writeFileSync, existsSync, readdirSync, copyFileSync, chmodSync } from "node:fs";
-import { join, dirname, resolve } from "node:path";
+import { mkdirSync, writeFileSync, existsSync, readdirSync, chmodSync } from "node:fs";
+import { dirname, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
 import { Buffer } from "node:buffer";
 
-const REPO = "moasq/shipkit";
+const REPO = "moasq/agentic-ship";
 const BRANCH = "main";
 
 const c = {
@@ -31,11 +31,11 @@ const target = args[0];
 
 if (!target) {
   console.log(`
-${c.bold("create-shipkit")}
+${c.bold("create-agentic-ship")}
 
-  npx github:moasq/create-shipkit ${c.teal("my-app")}
+  npx github:moasq/create-agentic-ship ${c.teal("agentic-ship")}
 
-Creates a folder, downloads ShipKit into it, and installs everything.
+Creates a folder, downloads Agentic Ship into it, and installs the tool dependencies.
 `);
   process.exit(1);
 }
@@ -69,7 +69,7 @@ if (!ref) {
 }
 ref = ref ?? BRANCH;
 
-process.stdout.write(`  ${c.dim(`downloading ShipKit (${ref})…`)}`);
+process.stdout.write(`  ${c.dim(`downloading Agentic Ship (${ref})…`)}`);
 
 const url = `https://codeload.github.com/${REPO}/tar.gz/${ref}`;
 const res = await fetch(url);
@@ -116,7 +116,7 @@ while (offset + 512 <= tar.length) {
   const body = tar.subarray(offset, offset + size);
   offset += Math.ceil(size / 512) * 512;
 
-  // Strip the "shipkit-main/" wrapper GitHub adds.
+  // Strip the repository wrapper GitHub adds.
   const rel = full.split("/").slice(1).join("/");
   if (!rel) continue;
   if (rel.startsWith(".git/") || rel === ".git") continue;
@@ -136,15 +136,6 @@ while (offset + 512 <= tar.length) {
 }
 
 console.log(`\r  ${c.dim("downloaded")} ${c.dim(written + " files")}      `);
-
-/* ---------- prepare ---------- */
-
-const envExample = join(dir, ".env.example");
-const envLocal = join(dir, ".env.local");
-if (existsSync(envExample) && !existsSync(envLocal)) {
-  copyFileSync(envExample, envLocal);
-  console.log(`  ${c.dim("created .env.local")}`);
-}
 
 /* ---------- install ---------- */
 
@@ -168,14 +159,14 @@ console.log(`
   ${c.bold("Done.")} Next:
 
     ${c.teal(`cd ${target}`)}${installed ? "" : `\n    ${c.teal("pnpm install")}   ${c.dim("(needs pnpm: corepack enable)")}`}
-    ${c.teal("pnpm dev")}          ${c.dim("→ http://localhost:3000")}
+    ${c.teal("pnpm verify")}       ${c.dim("→ verifies the tool installation")}
 
   Then open the folder in Claude Code, Cursor or Codex and say:
 
-    ${c.dim('"read AGENTS.md, then run the setup-health skill"')}
+    ${c.dim('"read AGENTS.md, then use the relevant Agentic Ship skill"')}
 
   Two commands worth knowing:
 
     ${c.teal("pnpm health")}       ${c.dim("is anything wrong?")}
-    ${c.teal("pnpm onboard")}      ${c.dim("what do I connect next?")}
+    ${c.teal("pnpm agent:work")}   ${c.dim("coordinate durable product work")}
 `);
